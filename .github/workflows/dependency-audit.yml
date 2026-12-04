@@ -21,11 +21,17 @@ jobs:
       - name: Generate npm remediation candidate
         run: |
           npm audit --json > audit-before.json || test "$?" -eq 1
+          npm pkg delete devDependencies.nodemon
+          npm pkg set 'scripts.dev=node --watch server.js'
+          npm install --package-lock-only --ignore-scripts
           npm audit fix --package-lock-only --ignore-scripts || test "$?" -eq 1
           npm ci
           npm test
           npm audit --json > audit-after.json || test "$?" -eq 1
           cat audit-after.json
+          echo MANIFEST_BEGIN
+          cat package.json
+          echo MANIFEST_END
           echo LOCKFILE_BEGIN
           cat package-lock.json
           echo LOCKFILE_END
