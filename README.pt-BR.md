@@ -197,6 +197,8 @@ Preserve contratos de API claros, configuração externa de segredos, limites ex
 
 Consulte [LICENSE.txt](LICENSE.txt) para a licença MIT e seus termos aplicáveis.
 
+Participação no projeto: [guia de contribuição](CONTRIBUTING.md) · [código de conduta](CODE_OF_CONDUCT.md) · [política de segurança](SECURITY.md).
+
 
 ## Métricas de Engenharia
 
