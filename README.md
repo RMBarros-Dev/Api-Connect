@@ -1,111 +1,93 @@
-<p align="right"><strong>Idioma:</strong> <a href="README.md">Português (Brasil)</a> · <a href="README.en.md">English</a></p>
+<p align="right"><strong>Language:</strong> <a href="README.pt-BR.md">Português (Brasil)</a> · <a href="README.md">English</a></p>
 
-<p align="center"><img src="assets/brand/banner.svg" alt="Api-Connect — laboratório de comparação de APIs" width="100%" /></p>
-<p align="center"><img src="assets/brand/logo.svg" alt="Logotipo Api-Connect" width="76" /></p>
+<p align="center"><img src="assets/brand/banner.svg" alt="Api-Connect API architecture comparison lab" width="100%" /></p>
+<p align="center"><img src="assets/brand/logo.svg" alt="Api-Connect logo" width="76" /></p>
 <h1 align="center">Api-Connect</h1>
-<p align="center"><strong>Laboratório comparativo de APIs HTTP e estruturas backend.</strong></p>
+<p align="center"><strong>Two stacks. One API lab.</strong></p>
+<p align="center">A practical comparison of HTTP services, contracts and backend architecture.</p>
 <p align="center">
   <img src="https://img.shields.io/badge/Node.js-18%2B-339933?logo=nodedotjs&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white" alt="Express" />
   <img src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white" alt=".NET 10" />
   <img src="https://img.shields.io/badge/OpenAPI-Documented-6BA539?logo=openapiinitiative&logoColor=white" alt="OpenAPI" />
-  <a href="https://github.com/RMBarros-Dev/Api-Connect/actions/workflows/ci.yml"><img src="https://github.com/RMBarros-Dev/Api-Connect/actions/workflows/ci.yml/badge.svg?branch=master" alt="Status da CI" /></a>
-  <a href="https://github.com/RMBarros-Dev/Api-Connect/actions/workflows/codeql.yml"><img src="https://github.com/RMBarros-Dev/Api-Connect/actions/workflows/codeql.yml/badge.svg?branch=master" alt="Status do CodeQL" /></a>
+</p>
+<p align="center">
+  <a href="https://github.com/RMBarros-Dev/Api-Connect/actions/workflows/ci.yml"><img src="https://github.com/RMBarros-Dev/Api-Connect/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI status" /></a>
+  <a href="https://github.com/RMBarros-Dev/Api-Connect/actions/workflows/codeql.yml"><img src="https://github.com/RMBarros-Dev/Api-Connect/actions/workflows/codeql.yml/badge.svg?branch=master" alt="CodeQL status" /></a>
 </p>
 
-## Índice
+## Contents
 
-- [01 · Contexto e posicionamento](#01--contexto-e-posicionamento)
-- [02 · Demonstração real e referências visuais](#02--demonstracao-real-e-referencias-visuais)
-- [03 · Funcionalidades e estado de implementação](#03--funcionalidades-e-estado-de-implementacao)
-- [04 · Arquitetura geral](#04--arquitetura-geral)
-- [05 · Stack tecnológica](#05--stack-tecnologica)
-- [06 · Estrutura de diretórios](#06--estrutura-de-diretorios)
-- [07 · Pré-requisitos e instalação](#07--pre-requisitos-e-instalacao)
-- [08 · Configuração de ambiente e dados](#08--configuracao-de-ambiente-e-dados)
-- [09 · Guia de utilização](#09--guia-de-utilizacao)
-- [10 · Testes e qualidade](#10--testes-e-qualidade)
-- [11 · Internacionalização e localização](#11--internacionalizacao-e-localizacao)
-- [12 · Deploy e infraestrutura](#12--deploy-e-infraestrutura)
-- [13 · Segurança e limitações](#13--seguranca-e-limitacoes)
-- [14 · Documentação complementar](#14--documentacao-complementar)
-- [15 · Contribuição, licença e créditos](#15--contribuicao-licenca-e-creditos)
+- [01 · Overview](#01--overview)
+- [02 · Purpose and Learning Context](#02--purpose-and-learning-context)
+- [03 · Implementation Tracks](#03--implementation-tracks)
+- [04 · Node.js API Routes](#04--nodejs-api-routes)
+- [05 · .NET 10 Service](#05--net-10-service)
+- [06 · Architecture](#06--architecture)
+- [07 · Technology Stack](#07--technology-stack)
+- [08 · Requirements](#08--requirements)
+- [09 · Run the Node.js Track](#09--run-the-nodejs-track)
+- [10 · Run the .NET Track](#10--run-the-net-track)
+- [11 · Example Request Payload](#11--example-request-payload)
+- [12 · Data Storage and Persistence](#12--data-storage-and-persistence)
+- [13 · Security and Operational Boundaries](#13--security-and-operational-boundaries)
+- [14 · Quality and Validation](#14--quality-and-validation)
+- [15 · Repository Structure](#15--repository-structure)
+- [16 · Development Methodology](#16--development-methodology)
+- [17 · Documentation and Engineering Principles](#17--documentation-and-engineering-principles)
+- [18 · License and Attribution](#18--license-and-attribution)
 
-## 01 · Contexto e posicionamento
+## 01 · Overview
 
-### Visão geral
+Api-Connect is a learning repository containing two independent HTTP service implementations: Node.js/Express and .NET 10 with .NET Aspire. It is a comparative lab, not one hybrid application.
 
-O Api-Connect reúne duas implementações independentes de serviços HTTP: Node.js/Express e .NET 10 com .NET Aspire. É um laboratório comparativo, não uma única aplicação híbrida.
+## 02 · Purpose and Learning Context
 
-### Objetivo e contexto
+The project explores route design, backend organization, API contracts, HTTP behavior and tooling in different runtimes. The two tracks remain independent so their structures and dependencies can be studied separately.
 
-O projeto explora desenho de rotas, organização backend, contratos de API, comportamento HTTP e ferramentas de runtimes distintos. As duas trilhas permanecem separadas para permitir estudo e comparação sem misturar dependências.
+**Local demo:** Follow either the [Node.js guide](#09--run-the-nodejs-track) or the [.NET guide](#10--run-the-net-track). The repository does not document publicly hosted API endpoints or a localization pipeline; bilingual documentation does not imply application-level localization.
 
-## 02 · Demonstração real e referências visuais
+## 03 · Implementation Tracks
 
-O repositório não declara endpoints públicos hospedados. A demonstração deve ser feita localmente, selecionando uma das duas trilhas independentes e seguindo os comandos correspondentes no guia de utilização.
-
-## 03 · Funcionalidades e estado de implementação
-
-O estado apresentado nesta seção corresponde ao escopo descrito no README e no material referenciado pelo repositório. Não equivale, por si só, a homologação operacional ou validação independente.
-
-### Trilhas de implementação
-
-| Trilha | Componentes principais | Objetivo |
+| Track | Main components | Purpose |
 |---|---|---|
-| Node.js | Express, controllers, routes e dados em memória | Demonstrar endpoints CRUD de usuários. |
-| .NET | ASP.NET Core API, Aspire AppHost, ServiceDefaults e Blazor Web | Demonstrar serviço .NET e cliente web coordenados. |
+| Node.js | Express, controllers, routes and in-memory data | Demonstrate CRUD-style user endpoints. |
+| .NET | ASP.NET Core API, Aspire AppHost, ServiceDefaults and Blazor Web | Demonstrate a coordinated .NET service and web client. |
 
-### Rotas Node.js e Express
+## 04 · Node.js API Routes
 
-| Método | Rota | Finalidade |
+| Method | Route | Purpose |
 |---|---|---|
-| GET | `/` | Verificar se o serviço responde. |
-| GET | `/users` | Listar usuários. |
-| GET | `/users/:id` | Consultar usuário por identificador. |
-| POST | `/users` | Cadastrar usuário. |
-| PUT | `/users/:id` | Substituir dados do usuário. |
-| DELETE | `/users/:id` | Remover usuário. |
+| GET | `/` | Check whether the service is responding. |
+| GET | `/users` | List users. |
+| GET | `/users/:id` | Retrieve a user by identifier. |
+| POST | `/users` | Create a user. |
+| PUT | `/users/:id` | Replace user data. |
+| DELETE | `/users/:id` | Delete a user. |
 
-O parser JSON limita o corpo a 32 KB. As respostas de usuários definem `Cache-Control: no-store`.
+The JSON body parser is limited to 32 KB. User responses set `Cache-Control: no-store`.
 
-### Serviço .NET 10
+## 05 · .NET 10 Service
 
-A solução .NET contém:
-- `Api-Connect.ApiService/`: serviço ASP.NET Core com rotas de exemplo.
-- `Api-Connect.AppHost/`: inicialização e orquestração local.
-- `Api-Connect.ServiceDefaults/`: configurações compartilhadas.
-- `Api-Connect.Web/`: aplicação Blazor Web e cliente da API.
+The .NET solution contains:
+- `Api-Connect.ApiService/`: ASP.NET Core service with example routes.
+- `Api-Connect.AppHost/`: local startup and orchestration.
+- `Api-Connect.ServiceDefaults/`: shared service configuration.
+- `Api-Connect.Web/`: Blazor Web application and API client.
 
-O serviço documenta as rotas `/` e `/weatherforecast`. O mapeamento OpenAPI está habilitado no ambiente de desenvolvimento.
+The service documents `/` and `/weatherforecast`. OpenAPI mapping is enabled in the development environment.
 
-### Exemplo de payload
-
-Exemplo de corpo para `POST /users` na trilha Express:
-
-```json
-{
-  "nome": "Usuário de Exemplo",
-  "email": "usuario@example.com",
-  "cargo": "Desenvolvedor"
-}
-```
-
-Utilize somente dados sintéticos. Os nomes dos campos seguem o contrato da rota demonstrativa.
-
-## 04 · Arquitetura geral
-
-### Arquitetura
+## 06 · Architecture
 
 ```mermaid
 flowchart TB
-  subgraph Node["Trilha Node.js"]
-    Client[Cliente HTTP] --> Express[Express]
+  subgraph NodeTrack["Node.js track"]
+    Client[HTTP Client] --> Express[Express]
     Express --> Routes[Routes]
     Routes --> Controllers[Controllers]
-    Controllers --> Memory[(Dados em memória)]
+    Controllers --> Memory[(In-memory data)]
   end
-  subgraph DotNet["Trilha .NET"]
+  subgraph DotNetTrack[".NET track"]
     Host[.NET Aspire AppHost] --> API[ASP.NET Core API]
     Host --> Web[Blazor Web]
     Web --> API
@@ -113,20 +95,75 @@ flowchart TB
   end
 ```
 
-## 05 · Stack tecnológica
+## 07 · Technology Stack
 
-### Tecnologias
-
-| Trilha | Tecnologias |
+| Track | Technologies |
 |---|---|
-| Node.js | Node.js 18+, npm, Express 4 e JavaScript |
-| .NET | .NET 10, ASP.NET Core, .NET Aspire e Blazor |
-| Documentação de API | OpenAPI no ambiente de desenvolvimento |
-| Validação | Workflows de CI e CodeQL do repositório |
+| Node.js | Node.js 18+, npm, Express 5 and JavaScript |
+| .NET | .NET 10, ASP.NET Core, .NET Aspire and Blazor |
+| API documentation | OpenAPI in the development environment |
+| Validation | Repository CI and CodeQL workflows |
 
-## 06 · Estrutura de diretórios
+## 08 · Requirements
 
-### Estrutura do repositório
+- Node.js and npm for the Express track.
+- .NET 10 SDK for the .NET track.
+- .NET Aspire tooling or Visual Studio is optional for the integrated experience.
+- Git to clone the repository.
+
+## 09 · Run the Node.js Track
+
+From the repository root:
+
+```bash
+npm install
+npm start
+```
+
+The API starts at `http://localhost:3000`. For automatic restart during development:
+
+```bash
+npm run dev
+```
+
+## 10 · Run the .NET Track
+
+From the repository root:
+
+```bash
+dotnet restore Api-Connect.slnx
+dotnet run --project Api-Connect.AppHost/Api-Connect.AppHost.csproj
+```
+
+Use AppHost logs to identify the local service addresses.
+
+## 11 · Example Request Payload
+
+Example body for `POST /users` in the Express track:
+
+```json
+{
+  "nome": "Example User",
+  "email": "user@example.com",
+  "cargo": "Developer"
+}
+```
+
+Use synthetic data only. The sample payload uses the field names implemented by the demonstration endpoint.
+
+## 12 · Data Storage and Persistence
+
+The Express implementation stores records in memory. Data is lost when the process restarts; this is not durable storage. The .NET track's persistence behavior must be assessed from its own implementation and configuration; do not assume both tracks share a database.
+
+## 13 · Security and Operational Boundaries
+
+The Express demonstration does not implement authentication or authorization and must not be exposed as a production service. Do not use real personal data. Keep secrets outside version control. Before public exposure, review authentication, authorization, CORS, rate limits, validation and logging.
+
+## 14 · Quality and Validation
+
+Use the repository's CI and CodeQL workflows as automated evidence. Review the exact workflow steps and run the relevant Node.js and .NET builds locally before relying on a result. A green workflow does not establish production readiness.
+
+## 15 · Repository Structure
 
 ```text
 Api-Connect/
@@ -146,89 +183,57 @@ Api-Connect/
 └── Api-Connect.slnx
 ```
 
-## 07 · Pré-requisitos e instalação
+## 16 · Development Methodology
 
-### Requisitos
+Keep the Node.js and .NET tracks independent and clearly labeled. Document routes, HTTP methods, payloads and response codes. Use synthetic examples and validate each track with its own runtime and dependencies.
 
-- Node.js e npm para a trilha Express.
-- SDK do .NET 10 para a trilha .NET.
-- Ferramentas .NET Aspire ou Visual Studio são opcionais para a experiência integrada.
-- Git para clonar o repositório.
+## 17 · Documentation and Engineering Principles
 
-## 08 · Configuração de ambiente e dados
+- [Project structure](docs/project-structure.md).
+- [Brand guide](docs/brand/README.md).
+- [Banner](assets/brand/banner.svg) and [logo](assets/brand/logo.svg).
 
-Esta seção reúne as informações documentadas sobre configuração e armazenamento. Variáveis sensíveis devem ser fornecidas pelo ambiente de execução, nunca commitadas.
+Preserve clear API contracts, external configuration for secrets, explicit storage boundaries and development-only safeguards.
 
-### Persistência e dados
+## 18 · License and Attribution
 
-A implementação Express mantém os registros em memória. Os dados são perdidos quando o processo reinicia; não se trata de persistência durável. O comportamento de armazenamento da trilha .NET deve ser verificado em sua própria implementação e configuração; não presuma que as duas trilhas compartilham um banco.
+See [LICENSE.txt](LICENSE.txt) for the MIT license and applicable terms.
 
-## 09 · Guia de utilização
 
-### Executar a trilha Node.js
+## Engineering Metrics
 
-Na raiz do repositório:
+<div align="center">
+  <img src="https://img.shields.io/github/stars/RMBarros-Dev/Api-Connect?style=flat-square&label=stars" alt="GitHub stars" />
+  <img src="https://img.shields.io/github/forks/RMBarros-Dev/Api-Connect?style=flat-square&label=forks" alt="GitHub forks" />
+  <img src="https://img.shields.io/github/issues/RMBarros-Dev/Api-Connect?style=flat-square&label=open%20issues" alt="Open issues" />
+  <img src="https://img.shields.io/badge/API-OpenAPI-6BA539?style=flat-square&logo=openapiinitiative&logoColor=white" alt="OpenAPI" />
+</div>
 
-```bash
-npm install
-npm start
-```
+<!-- REPOSITORY_METRICS_START -->
+### Language distribution (GitHub Linguist)
 
-A API inicia em `http://localhost:3000`. Para reinicialização automática durante o desenvolvimento:
+![Repository language distribution](assets/metrics/repository-languages.svg)
 
-```bash
-npm run dev
-```
+| Language | Source bytes | Share |
+|---|---:|---:|
+| JavaScript | 9,141 | 29.30% |
+| C# | 8,675 | 27.81% |
+| CSS | 7,754 | 24.85% |
+| HTML | 5,629 | 18.04% |
 
-### Executar a trilha .NET
+_Total measured source bytes: 31,199. Refreshed: 2026-12-06 13:36 UTC._
 
-Na raiz do repositório:
+<!-- REPOSITORY_METRICS_END -->
 
-```bash
-dotnet restore Api-Connect.slnx
-dotnet run --project Api-Connect.AppHost/Api-Connect.AppHost.csproj
-```
+### Technical verification
 
-Consulte os logs do AppHost para identificar os endereços locais dos serviços.
-
-## 10 · Testes e qualidade
-
-### Qualidade e validação
-
-Os workflows de CI e CodeQL são evidências automatizadas dos controles que efetivamente executam. Revise as etapas dos workflows e execute os builds Node.js e .NET localmente antes de depender dos resultados. Um workflow verde não comprova prontidão para produção.
-
-## 11 · Internacionalização e localização
-
-Não há pipeline de internacionalização/localização documentado neste repositório. Não se deve inferir suporte a idiomas ou variantes regionais.
-
-## 12 · Deploy e infraestrutura
-
-A documentação atual não identifica um provedor ou ambiente de produção publicado. O processo de deploy precisa ser definido e validado antes de qualquer afirmação de disponibilidade.
-
-## 13 · Segurança e limitações
-
-### Segurança e limites operacionais
-
-A API demonstrativa Express não implementa autenticação ou autorização e não deve ser exposta como serviço de produção. Não utilize dados pessoais reais. Mantenha segredos fora do controle de versão. Antes de qualquer exposição pública, revise autenticação, autorização, CORS, limites de requisição, validação e logs.
-
-## 14 · Documentação complementar
-
-### Documentação e princípios
-
-- [Organização de arquivos](docs/project-structure.md).
-- [Identidade visual](docs/brand/README.md).
-- [Banner SVG](assets/brand/banner.svg) e [logotipo SVG](assets/brand/logo.svg).
-
-Preserve contratos de API claros, configuração externa de segredos, limites explícitos de armazenamento e salvaguardas para ambientes de desenvolvimento.
-
-## 15 · Contribuição, licença e créditos
-
-Ao propor alterações, descreva o objetivo, os arquivos afetados e a validação realizada. Prefira mudanças pequenas e revisáveis; inclua testes quando alterar comportamento e nunca envie credenciais, tokens ou dados pessoais.
-
-### Metodologia de desenvolvimento
-
-Mantenha as trilhas Node.js e .NET independentes e claramente identificadas. Documente rotas, métodos HTTP, payloads e códigos de resposta. Utilize exemplos sintéticos e valide cada trilha com seu próprio runtime e dependências.
-
-### Licença e atribuição
-
-Consulte [LICENSE.txt](LICENSE.txt) para a licença MIT e seus termos aplicáveis.
+| Dimension | Implemented evidence | Measurement boundary |
+|---|---|---|
+| Node.js track | JavaScript, Node.js 18+, Express 5 | Independent HTTP service; records are stored in memory and lost on restart. |
+| .NET track | C#, .NET 10, ASP.NET Core, Blazor Web and .NET Aspire | Separate solution track; not a shared hybrid runtime. |
+| API documentation | OpenAPI enabled in the .NET development environment | Does not imply a published production API contract. |
+| Input / response handling | Express JSON body limit and no-store response header are documented | Not a substitute for authentication, authorization or full threat mitigation. |
+| Automated tests | No test count or coverage percentage asserted in this summary | Verify actual test projects and workflow steps before claiming coverage. |
+| CI | [CI workflow](.github/workflows/ci.yml) | Current result is shown by the workflow badge above. |
+| Static security analysis | [CodeQL workflow](.github/workflows/codeql.yml) | Workflow execution is not a security certification. |
+| Security boundary | Express track has no authentication or authorization | Demonstration only; do not expose as a production service. |

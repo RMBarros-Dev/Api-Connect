@@ -1,0 +1,48 @@
+name: Dependency audit
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    name: Dependency security audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore
+      - run: dotnet list package --vulnerable --include-transitive --format json > nuget-audit.json
+      - run: python -c "import json; d=json.load(open('nuget-audit.json')); assert len(d['projects']) == 4; assert not any(p.get('level') == 'error' for p in d.get('problems', [])); assert not any(p.get('vulnerabilities') for project in d['projects'] for framework in project.get('frameworks',[]) for key in ('topLevelPackages','transitivePackages') for p in framework.get(key,[]))"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm test
+      - run: npm audit --audit-level=low --json > audit-after.json
+      - name: Verify native watch restart
+        run: |
+          set -eu
+          node --watch server.js > watch.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          sleep 3
+          kill -0 "$pid"
+          touch server.js
+          for i in $(seq 1 20); do
+            if grep -qi 'Restarting' watch.log; then cat watch.log; exit 0; fi
+            sleep 1
+          done
+          cat watch.log
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-audit
+          path: |
+            nuget-audit.json
+            audit-*.json
+            package.json
+            package-lock.json
