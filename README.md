@@ -199,6 +199,8 @@ Preserve clear API contracts, external configuration for secrets, explicit stora
 
 See [LICENSE.txt](LICENSE.txt) for the MIT license and applicable terms.
 
+Project participation: [contribution guide](CONTRIBUTING.md) · [code of conduct](CODE_OF_CONDUCT.md) · [security policy](SECURITY.md).
+
 
 ## Engineering Metrics
 
