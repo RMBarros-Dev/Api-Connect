@@ -45,6 +45,8 @@ Api-Connect is a learning repository containing two independent HTTP service imp
 
 The project explores route design, backend organization, API contracts, HTTP behavior and tooling in different runtimes. The two tracks remain independent so their structures and dependencies can be studied separately.
 
+**Local demo:** Follow either the [Node.js guide](#09--run-the-nodejs-track) or the [.NET guide](#10--run-the-net-track). The repository does not document publicly hosted API endpoints or a localization pipeline; bilingual documentation does not imply application-level localization.
+
 ## 03 · Implementation Tracks
 
 | Track | Main components | Purpose |

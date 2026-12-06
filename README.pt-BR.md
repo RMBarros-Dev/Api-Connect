@@ -43,6 +43,8 @@ O Api-Connect reúne duas implementações independentes de serviços HTTP: Node
 
 O projeto explora desenho de rotas, organização backend, contratos de API, comportamento HTTP e ferramentas de runtimes distintos. As duas trilhas permanecem separadas para permitir estudo e comparação sem misturar dependências.
 
+**Demonstração local:** Siga o [guia Node.js](#09--executar-a-trilha-nodejs) ou o [guia .NET](#10--executar-a-trilha-net). O repositório não documenta endpoints públicos hospedados nem um processo de localização da aplicação; documentação bilíngue não implica suporte a outros idiomas na interface.
+
 ## 03 · Trilhas de implementação
 
 | Trilha | Componentes principais | Objetivo |
